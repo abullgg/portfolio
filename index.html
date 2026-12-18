@@ -1,448 +1,283 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Primary Meta Tags -->
-  <title>Abul Hassan // Backend Developer</title>
-  <meta name="title" content="Abul Hassan - Developer">
-  <meta name="description"
-    content="Portfolio of Abul Hassan, a Computer Science fresher specializing in backend systems, Java, Spring Boot, and machine learning pipelines.">
-  <meta name="author" content="Abul Hassan">
-  <meta name="keywords"
-    content="Abul Hassan, Backend Developer, Java, Spring Boot, Python, Portfolio, Software Engineer, Machine Learning">
-  <meta name="theme-color" content="#0a0a0a">
-
-  <!-- Open Graph / Social Media -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Abul Hassan - Developer">
-  <meta property="og:description"
-    content="Portfolio of Abul Hassan, a Computer Science fresher specializing in backend systems, Java, Spring Boot, and machine learning pipelines.">
-  <meta property="og:site_name" content="Abul Hassan Portfolio">
-
-  <!-- Dynamic SVG Favicon (Neon Green Racing AH) -->
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cfilter id='g' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg transform='translate(53, 70) skewX(-15)'%3E%3Ctext x='0' y='0' font-family='sans-serif' font-weight='900' font-size='60' fill='%2300ff41' filter='url(%23g)' text-anchor='middle'%3EAH%3C/text%3E%3C/g%3E%3C/svg%3E">
-
-  <!-- Google Fonts Material Symbols -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=40">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abul Hassan — Portfolio</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="./recruiter-icon.svg?v=punk-a">
+<meta name="description" content="Abul Hassan’s selected Java and Python projects, engineering notes, résumé and contact details.">
+<link rel="preload" href="recruiter-fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="recruiter.css?v=tape2">
+<script>
+if ((!location.hash || location.hash === '#intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  document.documentElement.classList.add('opening');
+}
+</script>
 </head>
-
 <body>
-
-  <!-- Fluid simulation canvas -->
-  <canvas id="fluid-canvas"></canvas>
-
-  <!-- CRT scanline overlay -->
-  <div class="crt-overlay"></div>
-
-  <!-- Vignette edge darkening -->
-  <div class="vignette"></div>
-
-  <!-- Top right actions -->
-  <div class="top-right-actions">
-    <a href="#resume-preview" id="floating-resume-btn" class="floating-circle-btn" title="View Resume">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-        <polyline points="14 2 14 8 20 8"></polyline>
-        <line x1="16" y1="13" x2="8" y2="13"></line>
-        <line x1="16" y1="17" x2="8" y2="17"></line>
-        <polyline points="10 9 9 9 8 9"></polyline>
-      </svg>
-    </a>
-    <div class="logo-tag" id="logo-tag-trigger">Abul Hassan.dev</div>
+<header>
+<a href="#intro" class="logo" aria-label="Abul Hassan">
+  <svg viewBox="0 0 60 42" aria-hidden="true">
+    <path fill="#920032" d="M1 7 28 1 32 7 59 6 55 41 26 38 7 42Z"/>
+    <g transform="rotate(-8 17 21)">
+      <path fill="#19151b" d="M3 4 31 3 32 37 2 38Z"/>
+      <path fill="#fbf8ef" fill-rule="evenodd" d="M5 33v-3h2l8-22h6l6 22h2v3H17v-3h3l-1-4h-7l-1 4h3v3Zm8-10h5l-2-9Z"/>
+    </g>
+    <g transform="rotate(6 44 21)">
+      <path fill="#19151b" d="M29 4 57 3 58 39 28 38Z"/>
+      <path fill="#d2f683" d="M29 3 57 2 56 36 30 37Z"/>
+      <path fill="#19151b" d="M33 7h7v10h6V7h7v25h-7V22h-6v10h-7Z"/>
+    </g>
+  </svg>
+</a>
+<nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Let’s talk ↗</a></nav>
+</header>
+<main>
+<section class="intro" id="intro">
+<div class="bio">
+<div class="open">Open to work, build and contribute</div>
+<h1 aria-label="Hi, I’m Abul Hassan. I can build."><span class="hello">Hi, I’m</span><br><button class="translate name-ta" type="button" aria-pressed="false"><span>Abul Hassan.</span><span lang="ta" role="img" aria-label="அபுல் ஹசன்."><svg aria-hidden="true" viewBox="0 0 522 94" fill="none" stroke="currentColor" stroke-width="10.4" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(7 0) skewX(-8)" d="M43 31C56 34 53 49 42 49C28 49 31 30 47 30C69 29 68 73 37 73C16 74 7 61 20 60L79 59M80 28L78 80
+M98 31Q97 49 99 67L137 66M139 29L138 82
+M157 57C160 43 179 46 177 59C175 74 154 70 156 50C156 26 185 22 187 42L189 58C190 71 210 70 211 54Q213 42 205 28M181 14L182 15
+M247 57C250 43 268 45 266 59C264 74 243 69 245 48C248 20 302 25 275 68L298 67L298 45C298 23 319 25 319 43L320 68L320 44C321 24 342 24 344 47Q347 76 319 76L251 78Q244 78 245 83
+M402 30Q384 32 366 31L368 48M385 32L386 56C386 76 353 70 359 55Q361 47 373 48L402 47
+M416 56C420 43 437 47 435 59C433 74 414 69 415 51C417 18 469 24 465 55C463 78 438 69 446 46Q451 29 468 30L490 29M478 31L478 69M453 14L455 15M498 66L499 67"/></svg></span></button><br>
+<span class="pitch"><span class="cutout" aria-hidden="true"><b style="--order:0">I</b> <b style="--order:1">C</b><b style="--order:2">a</b><b style="--order:3">N</b> <b style="--order:4">B</b><b style="--order:5">U</b><b style="--order:6">i</b><b style="--order:7">L</b><b style="--order:8">D</b><b style="--order:9">.</b></span>
+<button type="button" class="tm" aria-label="TM — Trust Me!"><span>T<span>rust&nbsp;</span>M<span>e!</span></span></button></span></h1>
+<p>Good with code. Better with people.<br>Always up for something new.<br>You know that idea you keep saying someone should build? <a href="#contact" style="color:var(--accent);text-decoration:underline;text-underline-offset:4px;white-space:nowrap">Tell me more&nbsp;↗</a></p>
+<div class="actions">
+<a class="primary" href="https://drive.google.com/file/d/1N3kH4jjJiE2oCB40Sh09ejhF7Tya0WNO/view" target="_blank" rel="noopener">View résumé <span>↗</span></a>
+<a href="https://github.com/abullgg">GitHub ↗</a><a href="https://www.linkedin.com/in/abul-hassangg/">LinkedIn ↗</a>
+</div>
+</div>
+<div class="preview">
+<div class="hint"><span class="hint-text">Drag to compare</span> <svg viewBox="0 0 80 40" aria-hidden="true"><path pathLength="1" d="M2 8Q48 -6 70 33L68 16M70 33L53 28"/></svg></div>
+<div class="compare">
+<svg class="draft" viewBox="0 0 540 360" aria-hidden="true">
+<path d="M0 22L540 21M14 11h24m10 0h22m9 0h13M500 11h31M0 210l90-34 29 8 51-21 25 9 86-40 23 9 22-9 87 35 52-25 75 32M0 224l109-18 52 5 44-15 71 12 43-17 221 44"/>
+<g transform="translate(24 47) rotate(-4)">
+<path fill="#fff" d="M0 0L146 1l-1 110H1z"/><path d="M1 16h145M6 8h2m5 0h2m5 0h2M12 31h16v12H12zM12 56h16v12H12zM12 81h16v12H12zM38 36h64m-64 5h42M38 61h74m-74 5h49M38 86h55m-55 5h37"/>
+</g>
+<path fill="white" d="M407 35h96v121h-96zM423 50h64v90h-64zM455 65v30l18 12"/>
+<text x="124" y="222" font-size="119" font-family="Arial" font-style="italic" font-weight="900" letter-spacing="-10">abul</text>
+<g transform="translate(36 245) rotate(6)"><path fill="#fff" d="M0 0h128v72H0Z"/><text x="11" y="45" font-family="Caveat" font-size="31" fill="currentColor" stroke="none">Hello!</text></g>
+<path fill="white" d="M340 231h163v98H340zM340 244h163M340 315l59-46 33 27 22-18 49 38"/>
+<circle cx="262" cy="313" r="27"/><ellipse cx="262" cy="313" rx="12" ry="27"/><path d="M235 313h54"/>
+</svg>
+<img src="aqua-preview.jpg" alt="Aqua, my interactive desktop portfolio" width="1080" height="720">
+<div class="divider" aria-hidden="true"><b>‹ ›</b></div>
+<div class="work-tape">Work in progress</div>
+<div class="work-tape" aria-hidden="true">Work in progress</div>
+<input type="range" aria-label="Reveal the desktop from the sketch" min="0" max="100" value="60">
+</div>
+<a href="./desktop.html" class="cap" target="_blank" rel="noopener">Explore my interactive desktop <span>↗</span></a>
+</div>
+</section>
+<section id="about" aria-labelledby="about-title">
+  <div class="about-copy">
+    <h2 id="about-title">Little bit about&nbsp;<button class="translate me-ta" type="button" aria-pressed="false"><span><em>me.</em></span><span lang="ta" role="img" aria-label="நான்"><svg aria-hidden="true" viewBox="0 0 209 94" fill="none" stroke="currentColor" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(7 0) skewX(-8)" d="M17 70Q15 48 17 30L54 29M35 31L35 66L35 55C35 37 56 36 57 53Q59 74 38 75L22 76Q13 76 15 83
+M75 68Q74 47 75 31L110 29M97 31L98 67
+M119 56C122 42 140 46 138 59C136 74 116 69 118 50C119 20 171 22 167 55C165 76 140 70 148 45Q153 30 168 30L193 28M181 30L182 68M155 13L156 14"/></svg></span></button></h2>
+    <p>I was born in Bengaluru, but Dharmapuri is where I grew up and went to <span class="edu"><button type="button" aria-describedby="school-name">school</button><span class="bubble" id="school-name" role="tooltip">Sri Vijay Vidyalaya Matriculation Higher Secondary School<small>DNC Compound, Gandhi Nagar,<br>Dharmapuri, Tamil Nadu 636701</small></span></span>. I moved to Coimbatore for <span class="edu"><button type="button" aria-describedby="college-name">college</button><span class="bubble" id="college-name" role="tooltip">KPR Institute of Engineering and Technology (KPRIET)<small>Avinashi Road, Arasur,<br>Coimbatore, Tamil Nadu 641407</small></span></span>, and I’m now in my final year.</p>
+    <p>My favourite conversations start with “Could we build something that…?” I can take a rough idea, sketch out how someone would use it and build a working prototype. I’m comfortable building the interface, writing the API and testing how they work together.</p>
+    <p>I love working in teams. Give me a whiteboard and a problem to solve together, and I get to know people pretty quickly. I’m excited to join a team where I can talk to users, turn their feedback into features and see those changes through to release.</p>
+    <details>
+      <summary>Beyond the code</summary>
+      <p>I’m learning to DJ with Mixxx, rooting for Charles Leclerc on race weekends, and always up for a Tamil film or a trip to a new city without a return ticket.</p>
+    </details>
   </div>
-
-  <!-- Main content -->
-  <main class="landing-container">
-    <div class="text-block">
-      <p class="line-1">
-        <span class="prompt">&gt; </span><span id="typed-text-1"></span><span class="cursor" id="cursor-1"></span>
-      </p>
-      <p class="line-2-wrap" id="welcome-wrap">
-        <span class="prompt prompt-btn" id="nav-toggle" title="Click to navigate">&gt; </span><span class="line-2"
-          id="typed-text-2"></span><span class="cursor hidden" id="cursor-2"></span>
-      </p>
-      <nav class="nav-menu" id="nav-menu">
-        <div class="nav-item-wrapper" id="about-wrapper">
-          <a href="#about" class="nav-link" id="about-link" onclick="event.preventDefault();"><span
-              class="tree-branch">├── </span><span id="nav-typed-1"></span></a>
-          <div class="dropdown-content">
-            <div class="bento-grid about-grid">
-              <!-- About Tile (wide) -->
-              <div class="bento-tile bento-wide" id="about-tile">
-                <div class="tile-header">
-                  <span class="tile-path">~/about/bio.txt</span>
-                  <div class="tile-dots"><span></span><span></span><span></span></div>
-                </div>
-                <div class="tile-body">
-                  <div class="tile-body-inner">
-                    Computer Science fresher building backend systems and data-driven applications.<br>
-                    Comfortable with <span class="matrix-highlight">Java</span>, <span class="matrix-highlight">Spring Boot</span>,
-                    <span class="matrix-highlight">Python</span>, and <span class="matrix-highlight">DSA</span>.
-                    Currently exploring ML inference pipelines and system scalability.
-                  </div>
-                </div>
-              </div>
-
-              <!-- Skills / Core Stack Tile (expandable on hover) -->
-              <div class="bento-tile stack-expandable" id="stack-tile">
-                <div class="tile-header">
-                  <span class="tile-path">stack.config</span>
-                  <div class="tile-dots"><span></span><span></span><span></span></div>
-                </div>
-                <div class="tile-body">
-                  <!-- Default: 5 visible + more badge -->
-                  <div class="stack-default-wrapper">
-                    <div class="stack-default-inner">
-                      <div class="stack-grid stack-default">
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"><span class="stack-label">JAVA</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/springboot/00ff41" alt="Spring Boot"><span class="stack-label">SPRING BOOT</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/python/00ff41" alt="Python"><span class="stack-label">PYTHON</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/postgresql/00ff41" alt="PostgreSQL"><span class="stack-label">POSTGRES</span></div>
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI"><span class="stack-label">FASTAPI</span></div>
-                        <div class="stack-item stack-more-badge"><span class="more-count">+16</span><span class="stack-label">MORE</span></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Expanded: all techs (hidden by default, shown on hover) -->
-                  <div class="stack-expanded-wrapper">
-                    <div class="stack-expanded-inner">
-                      <div class="stack-grid stack-expanded">
-                        <!-- Languages -->
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"><span class="stack-label">JAVA</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/python/00ff41" alt="Python"><span class="stack-label">PYTHON</span></div>
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C"><span class="stack-label">C</span></div>
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML"><span class="stack-label">HTML</span></div>
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS"><span class="stack-label">CSS</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/javascript/00ff41" alt="JavaScript"><span class="stack-label">JS</span></div>
-                        <!-- Frameworks -->
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/springboot/00ff41" alt="Spring Boot"><span class="stack-label">SPRING BOOT</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/jsonwebtokens/00ff41" alt="JWT"><span class="stack-label">JWT</span></div>
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="Django"><span class="stack-label">DJANGO</span></div>
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI"><span class="stack-label">FASTAPI</span></div>
-                        <div class="stack-item">
-                          <svg class="stack-logo" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px rgba(0, 255, 65, 0.5));">
-                            <polyline points="16 18 22 12 16 6"></polyline>
-                            <polyline points="8 6 2 12 8 18"></polyline>
-                            <line x1="12" y1="4" x2="12" y2="20"></line>
-                          </svg>
-                          <span class="stack-label">REST</span>
-                        </div>
-                        <!-- Data / ML -->
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/pandas/00ff41" alt="Pandas"><span class="stack-label">PANDAS</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/scikitlearn/00ff41" alt="Scikit-learn"><span class="stack-label">SKLEARN</span></div>
-                        <div class="stack-item">
-                          <svg class="stack-logo" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px rgba(0, 255, 65, 0.5));">
-                            <rect x="3" y="13" width="4" height="7" rx="0.5" fill="#00ff41"></rect>
-                            <rect x="10" y="8" width="4" height="12" rx="0.5" fill="#00ff41"></rect>
-                            <rect x="17" y="3" width="4" height="17" rx="0.5" fill="#00ff41"></rect>
-                          </svg>
-                          <span class="stack-label">POWER BI</span>
-                        </div>
-                        <div class="stack-item"><span class="stack-icon-text">⟨F⟩</span><span class="stack-label">FAISS</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/ollama/00ff41" alt="Ollama"><span class="stack-label">OLLAMA</span></div>
-                        <!-- Database & Tools -->
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/postgresql/00ff41" alt="PostgreSQL"><span class="stack-label">POSTGRES</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/git/00ff41" alt="Git"><span class="stack-label">GIT</span></div>
-                        <div class="stack-item"><img class="stack-logo" src="https://cdn.simpleicons.org/github/00ff41" alt="GitHub"><span class="stack-label">GITHUB</span></div>
-                        <div class="stack-item"><img class="stack-logo stack-logo-devicon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="VS Code"><span class="stack-label">VS CODE</span></div>
-                        <div class="stack-item">
-                          <svg class="stack-logo" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px rgba(0, 255, 65, 0.5));">
-                            <path d="M12 2v20M17 5l-5-5-5 5" stroke="#00ff41" />
-                            <circle cx="12" cy="14" r="5" stroke="#00ff41" />
-                          </svg>
-                          <span class="stack-label">ANTIGRAVITY</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stats Tile -->
-              <div class="bento-tile" id="stats-tile">
-                <div class="tile-header">
-                  <span class="tile-path">status.log</span>
-                  <div class="tile-dots"><span></span><span></span><span></span></div>
-                </div>
-                <div class="tile-body stats-body-copied">
-                  <div class="tile-body-inner">
-                    <div class="stat-block">
-                      <span class="stat-block-label">PROJECTS</span>
-                      <span class="stat-block-value">3_ENTITIES</span>
-                    </div>
-                    <div class="stat-block">
-                      <span class="stat-block-label">TECH_COUNT</span>
-                      <span class="stat-block-value">6+_CORE</span>
-                    </div>
-                    <div class="stat-status-row">
-                      <span class="stat-pulse"></span>
-                      <span class="stat-status-text">OPEN_TO_WORK</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="nav-item-wrapper" id="projects-wrapper">
-          <a href="#projects" class="nav-link" id="projects-link" onclick="event.preventDefault();"><span
-              class="tree-branch">├── </span><span id="nav-typed-2"></span></a>
-          <div class="dropdown-content">
-            <div class="bento-grid projects-grid">
-              <!-- Project 1 -->
-              <div class="bento-tile" id="project-cmnty">
-                <div class="tile-header">
-                  <span class="tile-path">repo/cmnty-backend</span>
-                  <span class="material-symbols-outlined tile-icon">cloud_done</span>
-                </div>
-                <div class="tile-body">
-                  <p class="project-desc">RESTful API for scalable community event management. Features stateless JWT (RBAC), transactional capacity locks, and pagination.</p>
-                  <div class="project-tags">
-                    <span class="project-tag">Java</span>
-                    <span class="project-tag">Spring Boot</span>
-                    <span class="project-tag">PostgreSQL</span>
-                    <span class="project-tag">Security</span>
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <a href="https://github.com/abullgg/cmnty" target="_blank" rel="noopener noreferrer" class="project-link">[GitHub]</a>
-                  <a href="#details" class="project-link" id="cmnty-details-link" onclick="event.preventDefault();">[Details]</a>
-                </div>
-              </div>
-
-              <!-- Project 2 -->
-              <div class="bento-tile" id="project-rag">
-                <div class="tile-header">
-                  <span class="tile-path">repo/rag-assistant</span>
-                  <span class="material-symbols-outlined tile-icon">psychology</span>
-                </div>
-                <div class="tile-body">
-                  <p class="project-desc">Local-first document Q&amp;A. Combines hybrid FAISS + BM25 retrieval with local LLM inference via Ollama and async ingestion.</p>
-                  <div class="project-tags">
-                    <span class="project-tag">FastAPI</span>
-                    <span class="project-tag">Ollama</span>
-                    <span class="project-tag">FAISS</span>
-                    <span class="project-tag">Next.js</span>
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <a href="https://github.com/abullgg/RAG_Doc_Assist" target="_blank" rel="noopener noreferrer" class="project-link">[GitHub]</a>
-                  <a href="#details" class="project-link" id="rag-details-link" onclick="event.preventDefault();">[Details]</a>
-                </div>
-              </div>
-
-              <!-- Project 3 -->
-              <div class="bento-tile" id="project-phishguard">
-                <div class="tile-header">
-                  <span class="tile-path">repo/phish-guard</span>
-                  <span class="material-symbols-outlined tile-icon">security</span>
-                </div>
-                <div class="tile-body">
-                  <p class="project-desc">ML-driven security layer detecting zero-day phishing URLs in real-time. Achieves 95%+ accuracy with &lt;50ms response latency.</p>
-                  <div class="project-tags">
-                    <span class="project-tag">Python</span>
-                    <span class="project-tag">Django</span>
-                    <span class="project-tag">Scikit-learn</span>
-                  </div>
-                </div>
-                <div class="tile-footer">
-                  <div style="display: flex; gap: 0.8rem;">
-                    <a href="https://phishgaurd-86eh.onrender.com" target="_blank" rel="noopener noreferrer" class="project-link">[Demo]</a>
-                    <a href="https://github.com/abullgg/Phishgaurd" target="_blank" rel="noopener noreferrer" class="project-link">[GitHub]</a>
-                  </div>
-                  <a href="#details" class="project-link" id="phishguard-details-link" onclick="event.preventDefault();">[Details]</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="nav-item-wrapper" id="contact-wrapper">
-          <a href="#contact" class="nav-link" id="contact-link" onclick="event.preventDefault();"><span
-              class="tree-branch">├── </span><span id="nav-typed-3"></span></a>
-          <div class="dropdown-content">
-            <div class="retro-tree-panel">
-              <span class="contact-intro">Open to internships, collaborations, and interesting conversations.<br>
-                Use the form below or reach me directly:</span>
-              <span class="tree-branch">&nbsp;&nbsp;&nbsp;├─ </span><a href="https://www.linkedin.com/in/abul-hassangg"
-                target="_blank" rel="noopener noreferrer" class="contact-external-link">LinkedIn</a><br>
-              <span class="tree-branch">&nbsp;&nbsp;&nbsp;├─ </span><a href="https://github.com/abullgg" target="_blank"
-                rel="noopener noreferrer" class="contact-external-link">GitHub</a><br>
-              <span class="tree-branch">&nbsp;&nbsp;&nbsp;├─ </span><a href="mailto:hassanabul9279@gmail.com"
-                class="contact-external-link">Email</a><sub class="sub-action copy-btn" id="copy-email"
-                title="Copy email address">[c]</sub><br>
-              <span class="tree-branch">&nbsp;&nbsp;&nbsp;├─ </span><a href="#resume-preview"
-                onclick="event.preventDefault();" class="contact-external-link" id="resume-preview-link">Resume</a><sub
-                class="sub-action"><a
-                  href="https://drive.google.com/uc?export=download&amp;id=1N3kH4jjJiE2oCB40Sh09ejhF7Tya0WNO"
-                  title="Download Resume" class="sub-link" id="download-resume">[d]</a></sub><br>
-              <span class="tree-branch">&nbsp;&nbsp;&nbsp;└─ </span><a href="#contact-form"
-                onclick="event.preventDefault();" class="contact-external-link" id="contact-form-link">contact</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="nav-item-wrapper" id="more-wrapper">
-          <a href="#more" class="nav-link" id="more-link" onclick="event.preventDefault();"><span
-              class="tree-branch">└── </span><span id="nav-typed-4"></span></a>
-          <div class="dropdown-content">
-            <div class="retro-tree-panel">
-              <span class="tree-branch">&nbsp;&nbsp;&nbsp;├─ </span><a href="#currently-on"
-                onclick="event.preventDefault();" class="contact-external-link" id="currently-on-link">Currently on</a>
-              <div class="inline-dropdown glass-panel project-panel" id="currently-on-inline-content">
-                <span class="matrix-highlight">Building:</span><br>
-                <span class="tree-branch">&nbsp;&nbsp;&nbsp;→ </span>cmnty-backend (community activity platform,
-                real-world events)<br>
-                <span class="tree-branch">&nbsp;&nbsp;&nbsp;→ </span>Backend fundamentals (Spring, PostgreSQL, system
-                design)<br>
-                <span class="tree-branch">&nbsp;&nbsp;&nbsp;→ </span>DSA &amp; algorithms for placements<br>
-                <span class="tree-branch">&nbsp;&nbsp;&nbsp;→ </span><span class="matrix-highlight">Looking for:</span>
-                backend/data internships &amp; challenging problems
-              </div>
-              <span class="tree-branch">&nbsp;&nbsp;&nbsp;└─ </span><span class="matrix-highlight">v1.0</span> // built
-              with raw HTML, CSS & JS
-            </div>
-          </div>
-        </div>
-      </nav>
+  <div class="notebook">
+    <div class="subjects" role="group" aria-label="Choose a topic">
+      <button aria-pressed="true">Full stack</button>
+      <button aria-pressed="false">AI search</button>
+      <button aria-pressed="false">Applied ML</button>
     </div>
-  </main>
-
-  <!-- Details side panels -->
-  <aside class="details-side-panel" id="phishguard-details-content">
-    <button class="side-panel-close" id="side-panel-close" title="Close">&times;</button>
-    <span class="prompt">&gt; project: PhishGuard</span><br><br>
-    A full-stack machine learning application designed to detect zero-day phishing URLs through real-time lexical
-    analysis.<br><br>
-    Instead of relying on static blocklists, the system uses a TF-IDF vectorizer with a Logistic Regression model to
-    evaluate URL patterns and assign confidence-based predictions. The model is loaded globally to eliminate runtime
-    latency and optimize inference speed.<br><br>
-    The platform includes a RESTful API for integration and an internal dashboard for tracking predictions, enabling
-    monitoring of threat patterns and system performance.<br><br>
-    Focus: real-time ML inference, backend architecture, and security-focused application design.<br><br>
-    Tech: Python, Django, Scikit-learn, Pandas, Tailwind CSS
-  </aside>
-
-  <aside class="details-side-panel" id="cmnty-details-content">
-    <button class="side-panel-close" id="cmnty-panel-close" title="Close">&times;</button>
-    <span class="prompt">&gt; project: cmnty-backend</span><br><br>
-    A robust RESTful API designed to power scalable community event management, club hosting, and user
-    registrations.<br><br>
-    Instead of basic CRUD, the system employs strict role-based access control and transactional database locks to
-    enforce real-time event capacity limits, eliminating vulnerabilities like overlapping concurrent registrations.
-    Security is handled natively via stateless JSON Web Tokens (JWT) and BCrypt password hashing.<br><br>
-    The platform includes a complex data delivery mechanism utilizing custom DTOs, dynamic JPA pagination, and precise
-    ISO date filtering to optimize payload size and performance for downstream frontend clients.<br><br>
-    Focus: Enterprise REST API design, secure application architecture, and transactional data integrity.<br><br>
-    Tech: Java 17, Spring Boot, PostgreSQL, Spring Security, Hibernate/JPA, Mockito
-  </aside>
-
-  <!-- RAG Document Assistant details side panel -->
-  <aside class="details-side-panel" id="rag-details-content">
-    <button class="side-panel-close" id="rag-panel-close" title="Close">&times;</button>
-    <span class="prompt">&gt; project: rag-document-assistant</span><br><br>
-    A full-stack document intelligence tool that lets you upload a PDF or TXT file and ask natural language questions against it — all processed locally on your machine.<br><br>
-    Instead of cloud-dependent APIs, the system runs local LLM inference via Ollama with Qwen3 4B (featuring a massive 32,768-token context window). Qwen3 optimizations include suppressing internal chain-of-thought token generation (think=False and think-tag post-processing strip) to minimize latency, and utilizing structured XML context tags to enhance grounded attention accuracy.<br><br>
-    The platform features hybrid semantic-keyword retrieval combining FAISS vector search with BM25 ranking, re-ranked results isolated per upload, and background job tracking for large file processing. By exploiting the larger context window, the retrieval budget has been raised to a generous 12,000-character ceiling, which is populated by a wider cross-encoder pool (15 candidates re-ranked down to 8) and fed by larger, less fragmented chunk presets.<br><br>
-    Frontend delivers a ChatGPT-style interface with full conversation history, markdown rendering, live health monitoring, and Railway-inspired dark design.<br><br>
-    Focus: Cost-efficient local inference, hybrid retrieval architecture, context budget optimization, and real-time document Q&amp;A.<br><br>
-    Tech: FastAPI, pdfplumber, FAISS, BM25, Ollama (Qwen3 4B), Next.js, TypeScript, Vanilla CSS
-  </aside>
-
-  <!-- Resume preview side panel -->
-  <aside class="resume-side-panel" id="resume-preview-panel">
-    <button class="side-panel-close" id="resume-panel-close" title="Close">&times;</button>
-    <iframe id="resume-iframe" loading="lazy"
-      src="https://drive.google.com/file/d/1N3kH4jjJiE2oCB40Sh09ejhF7Tya0WNO/preview" allow="autoplay"></iframe>
-  </aside>
-
-  <!-- Empty Namecard side panel -->
-  <aside class="details-side-panel" id="namecard-panel">
-    <button class="side-panel-close" id="namecard-panel-close" title="Close">&times;</button>
-
-    <div class="id-card-layout">
-      <!-- ID Photo Left -->
-      <div class="id-photo-col">
-        <img src="profile_id.jpg" alt="Gov ID Reference" class="gov-id-photo">
+    <div class="sheet">
+      <div class="depth" role="group" aria-label="Choose the explanation">
+        <button aria-pressed="true">What I do</button>
+        <button aria-pressed="false">How I do it</button>
       </div>
-
-      <!-- Form-style Details Right -->
-      <div class="id-details-col terminal-form">
-        <div class="form-row">
-          <div class="form-field form-name-field">
-            <label class="form-label">NAME</label>
-            <div class="form-display-value">Abul Hassan</div>
-          </div>
-          <div class="form-field form-age-field">
-            <label class="form-label">AGE</label>
-            <div class="form-display-value">20</div>
-          </div>
-        </div>
-        <div class="form-field">
-          <label class="form-label">LOCATION</label>
-          <div class="form-display-value">Coimbatore, India</div>
-        </div>
-        <div class="form-field">
-          <label class="form-label">FOCUS</label>
-          <div class="form-display-value">SDE/Backend &amp; Data Roles</div>
-        </div>
-        <div class="form-field">
-          <label class="form-label">PRONOUNS</label>
-          <div class="form-display-value">He/Him</div>
-        </div>
-
-        <div class="id-social-links">
-          <a href="https://github.com/abullgg" target="_blank" class="id-link">[GitHub]</a>
-          <a href="https://leetcode.com/u/AbulHassangg/" target="_blank" class="id-link">[LeetCode]</a>
-          <a href="https://www.linkedin.com/in/abul-hassangg/" target="_blank" class="id-link">[LinkedIn]</a>
-          <a href="mailto:hassanabul9279@gmail.com" class="id-link">[Email]</a>
-        </div>
+      <div aria-live="polite" aria-atomic="true">
+        <article>
+          <h3>From the screen to the database</h3>
+          <div class="sketch" aria-hidden="true"><span>Interface</span>→<span>API</span>→<span>Database</span></div>
+          <p>I build both sides of a web app. I want the person clicking “Claim” to know the pickup is theirs, even if someone else clicked at the same time.</p>
+          <p hidden>I connect React interfaces to REST APIs. For competing requests, I’ve used a PostgreSQL row lock in Spring Boot and a conditional MongoDB update in Express.</p>
+          <small>React · Next.js · Spring Boot · Express</small>
+        </article>
+        <article hidden>
+          <h3>Finding the source of an answer</h3>
+          <div class="sketch" aria-hidden="true"><span>Query</span>→<span>Matches</span>→<span>Rank</span></div>
+          <p>I build search tools for documents and video transcripts. I want people to be able to check an answer, so I keep a link back to the passage or timestamp it came from.</p>
+          <p hidden>I keep timestamps with transcript chunks, combine BM25 and FAISS results, then rerank passages with a cross-encoder. Ollama generates an answer locally from those passages.</p>
+          <small>Python · FastAPI · FAISS · Ollama</small>
+        </article>
+        <article hidden>
+          <h3>Turning text into predictions</h3>
+          <div class="sketch" aria-hidden="true"><span>Text</span>→<span>Features</span>→<span>Score</span></div>
+          <p>I use patterns in text to flag links that deserve a closer look. I also build the API and dashboard so people can review the model’s predictions in one place.</p>
+          <p hidden>I use pandas to work with labelled data and scikit-learn to convert text into TF-IDF features for logistic regression. I serve predictions through Django and reuse the loaded model across requests.</p>
+          <small>Python · pandas · scikit-learn · Django</small>
+        </article>
       </div>
     </div>
-  </aside>
+  </div>
+</section>
+<section id="projects">
+<h2>Projects <em>and why.</em></h2>
+<div id="cmnty" class="row">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 5 18 5 18 0V5M3 12c0 5 18 5 18 0"/></svg>
+<div class="story"><h3>New in town. What’s happening nearby?</h3><article><strong>CMNTY · MVP in progress</strong>
+<div class="stack">Next.js · TypeScript · Java 17 · Spring Boot · PostgreSQL</div>
+<p>I’m building CMNTY to help people discover clubs and events in their city. You can find a weekend run, reserve a spot or host your own event. The tricky part was keeping that last spot from going to two people.</p>
+</article></div><div class="panel">
+<div class="demo">
+<small>Registration simulation</small>
+<h4>Two runners. One spot left.</h4>
+<div class="ticket"><b>Sunday Run · 6 AM</b><span>1 spot left</span></div>
+<div class="runners"><span>Anu</span><span>Ravi</span></div>
+<button class="go">Race both requests</button>
+<p role="status">Send both requests together and see who gets the last spot.</p>
+</div>
+<details class="engineering"><summary>How it works</summary>
+<div class="diagram" aria-hidden="true"><span>Row locked</span><span>Seat reserved</span><span>Event full</span></div><h4>Two people, one spot. Who gets it?</h4><div class="walk"><p data-step="Lock">The first request locks the event row in PostgreSQL. A second request for the same spot waits until the first transaction finishes.</p><p data-step="Register">The API checks capacity and records the registration in the same transaction. Committing the transaction releases the lock.</p><p data-step="Recheck">The waiting request now sees the updated count. If the event is full, the API rejects the registration.</p></div>
+</details></div><div class="out"><a href="https://github.com/abullgg/cmnty">Source code ↗</a></div>
+</div>
+<div id="rag" class="row retrieval">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21H3V3h12l5 5v3M14 3v6h6M7 9h3M7 13h3"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></svg>
+<div class="story"><h3>Where did they say that again?</h3><article><strong>YT-RAG</strong>
+<div class="stack">Python · FastAPI · Next.js · FAISS · BM25 · Ollama</div>
+<p>I got into AI by building a tool to ask questions about PDFs and text files. Then I added YouTube transcripts. I’ve used it to find a point I remember from a podcast or a long-form video essay and jump straight to the moment it came up.</p>
+</article></div><div class="panel">
+<div class="demo">
+<small>Sample podcast · Keyword search</small>
+<h4>Find a moment in a racing podcast</h4>
+<form><input aria-label="Search the sample transcript" placeholder="Try tyres, rain or radio" maxlength="80" required><button class="go">Find</button></form>
+<div class="clips" aria-label="Sample transcript timestamps"></div>
+<p role="status">Search the sample or choose a timestamp to read the transcript.</p>
+</div>
+<details class="engineering"><summary>How it works</summary>
 
-  <!-- Contact form side panel -->
-  <aside class="details-side-panel" id="contact-form-panel">
-    <button class="side-panel-close" id="form-panel-close" title="Close">&times;</button>
-    <form class="terminal-form" action="https://formsubmit.co/hassanabul9279@gmail.com" method="POST">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_subject" value="Portfolio Contact Form">
+<div class="diagram" aria-hidden="true"><span>Source text</span><span>Best passages</span><span>Citation</span></div>
+<h4>How an answer leads back to its source</h4>
+<div class="walk">
+<p data-step="Index">For YouTube videos with captions, I fetch the transcript online and split it at pauses, keeping the timestamps. For documents, I keep headings with their sections so each passage retains its context.</p>
+<p data-step="Rank">BM25 finds exact terms while FAISS finds passages with similar meanings using BGE embeddings. A cross-encoder then ranks the candidates against the question.</p>
+<p data-step="Verify">Ollama runs Qwen 2.5 1.5B locally by default. It answers from the selected passages, and the app shows a document reference or a clickable video timestamp so you can check the source.</p>
+</div>
+</details></div><div class="out"><a href="https://github.com/abullgg/YT-RAG">Source code ↗</a></div>
+</div>
+<div id="food" class="row">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20c0 5-4 9-10 9S2 15 2 10zM7 21h10M8 7c-3-2 2-3 0-6m5 6c-3-2 2-3 0-6m5 6c-3-2 2-3 0-6"/></svg>
+<div class="story"><h3>Who can pick up the extra meals?</h3><article><strong>food+one</strong>
+<div class="stack">MongoDB · Express · React · Node.js</div>
+<p>I built food+one for an assessment. Donors list surplus food, and local NGOs or volunteers arrange pickup. The design challenge was showing enough for someone to help while keeping pickup details private.</p>
+</article></div>
+<div class="panel">
+<div class="demo">
+<small>Pickup simulation · Volunteer view</small>
+<h4>12 meals in Coimbatore</h4>
+<div class="receipt"><b>Vegetable rice · Pick up by 7 PM</b><span>Pickup details hidden</span></div>
+<div class="pickup"><button class="go">Claim donation</button><button hidden>Release claim</button></div>
+<p role="status">Claim the listing to see the sample pickup instructions.</p>
+</div>
+<details class="engineering"><summary>How it works</summary>
 
-      <div class="form-field">
-        <label class="form-label">NAME</label>
-        <input type="text" name="name" class="form-input" placeholder="your name" required>
-      </div>
-
-      <div class="form-field">
-        <label class="form-label">EMAIL</label>
-        <input type="email" name="email" class="form-input" placeholder="you@email.com" required>
-      </div>
-
-      <div class="form-field">
-        <label class="form-label">SUBJECT</label>
-        <input type="text" name="subject" class="form-input" placeholder="Internship · Collaboration · Just saying hi">
-      </div>
-
-      <div class="form-field">
-        <label class="form-label">MESSAGE</label>
-        <textarea name="message" class="form-input form-textarea"
-          placeholder="Tell me what you'd like to build together..." required></textarea>
-      </div>
-
-      <button type="submit" class="form-submit">➤&nbsp; Send Message</button>
-    </form>
-  </aside>
-
-  <script src="script.js?v=31"></script>
-</body>
-
-</html>
+<div class="diagram" aria-hidden="true"><span>Available</span><span>Claimed</span><span>Collected</span></div>
+<h4>How a donation changes hands</h4>
+<div class="walk">
+<p data-step="List">Express checks the donor’s session, validates the listing and checks the expiry time. The public listing leaves out private pickup details.</p>
+<p data-step="Claim">An atomic MongoDB update checks that the donation is still available before assigning it. If two people claim it together, only one update can succeed.</p>
+<p data-step="Collect">The claimant can confirm collection or release the claim. Version checks prevent an older edit from overwriting a newer update.</p>
+</div>
+</details></div><div class="out"><a href="https://github.com/abullgg/friggo-dev">Source code ↗</a><a href="https://friggo-dev.onrender.com/">Live demo ↗</a></div>
+</div>
+<div id="phishguard" class="row security">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg>
+<div class="story"><h3>What makes a link look suspicious?</h3><article><strong>PhishGuard</strong>
+<div class="stack">Python · Django · scikit-learn · pandas</div>
+<p>A Django application that flags potential phishing URLs and tracks predictions in a dashboard.</p>
+</article></div><div class="panel">
+<div class="demo">
+<small>URL examples · No live scan</small>
+<h4>Which part is the real domain?</h4>
+<div class="samples"><button>Shop</button><button>Lookalike</button><button>Subdomain</button></div>
+<div class="address"><code></code></div>
+<button class="go">Reveal the domain</button>
+<p role="status">Choose an example and try to spot the domain before revealing it.</p>
+</div>
+<details class="engineering"><summary>How it works</summary>
+<div class="diagram" aria-hidden="true"><span>URL features</span><span>Risk estimate</span><span>Dashboard</span></div><h4>How it scores a URL</h4><div class="walk"><p data-step="Vectorize">A TF-IDF vectorizer turns URL text into numerical features, giving less weight to terms common across the training set.</p><p data-step="Score">A logistic regression model uses those features to estimate the likelihood of phishing. The app loads the model once for reuse across requests.</p><p data-step="Report">The REST API returns the prediction to the caller. The dashboard lets you review predictions across URLs.</p></div>
+</details></div><div class="out"><a href="https://github.com/abullgg/Phishgaurd">Source code ↗</a><a href="https://phishgaurd-86eh.onrender.com">Live demo ↗</a></div>
+</div>
+</section>
+<section id="skills"><h2>Tools I <em>reach for.</em></h2>
+<div class="tools">
+<dl>
+  <dt><button aria-controls="skill-0" aria-pressed="true">Languages & interfaces</button></dt>
+  <dd>Java, Python, JavaScript, TypeScript, C, React, Next.js, Tailwind CSS</dd>
+  <dd class="usage" id="skill-0"><em>One app, three roles</em>I used React to give donors, volunteers and NGOs different actions on the same food listing. A donor can edit it, while a volunteer can claim it.<a href="#food">Try a pickup ↑</a></dd>
+  <dt><button aria-controls="skill-1" aria-pressed="false">APIs & access control</button></dt>
+  <dd>Spring Boot, Spring Security, Node.js, Express, FastAPI, Django, REST, JWT</dd>
+  <dd class="usage" id="skill-1" hidden><em>Who gets the list?</em>In CMNTY, anyone can browse an event. My API checks who owns it before sharing the attendee list with the host or an administrator.<a href="#cmnty">Explore CMNTY ↑</a></dd>
+  <dt><button aria-controls="skill-2" aria-pressed="false">Databases</button></dt>
+  <dd>PostgreSQL, Hibernate, Spring Data JPA, MongoDB, Mongoose</dd>
+  <dd class="usage" id="skill-2" hidden><em>One spot, two requests</em>I put the capacity check and registration in the same PostgreSQL transaction. A second request waits, then checks the updated count.<a href="#cmnty">Race two requests ↑</a></dd>
+  <dt><button aria-controls="skill-3" aria-pressed="false">Search & generative AI</button></dt>
+  <dd>BM25, FAISS, BGE embeddings, cross-encoders, Ollama</dd>
+  <dd class="usage" id="skill-3" hidden><em>Finding the right minute</em>A search for a specific name needs exact words. A half-remembered idea needs similar meanings. I combine both and keep the timestamp with each result.<a href="#rag">Search a sample transcript ↑</a></dd>
+  <dt><button aria-controls="skill-4" aria-pressed="false">Machine learning & data</button></dt>
+  <dd>pandas, scikit-learn, TF-IDF, logistic regression, Power BI</dd>
+  <dd class="usage" id="skill-4" hidden><em>What’s in a URL?</em>I used TF-IDF to turn URL text into numerical features and logistic regression to estimate phishing risk. The dashboard lets users review past predictions.<a href="#phishguard">Inspect sample URLs ↑</a></dd>
+  <dt><button aria-controls="skill-ai" aria-pressed="false">AI-assisted development</button></dt>
+  <dd>Codex, Claude, Antigravity, GitHub Copilot, Code0, VS Code</dd>
+  <dd class="usage" id="skill-ai" hidden><em>I don’t ship what I don’t understand.</em>I use AI to trace unfamiliar code, compare approaches and draft tests. Before I ship a change, I read the diff, run the tests and try to break it myself.<a href="https://github.com/abullgg/friggo-dev/blob/master/docs/Code0usage.md">See my development notes ↗</a></dd>
+  <dt><button aria-controls="skill-5" aria-pressed="false">Testing & tools</button></dt>
+  <dd>JUnit 5, Mockito, Playwright, MongoDB Memory Server, Postman, Git, GitHub</dd>
+  <dd class="usage" id="skill-5" hidden><em>Testing the handoff</em>For food+one, I used an in-memory MongoDB instance for API tests and Playwright for browser tests. That let me check the server rules and the steps users take on screen.<a href="#food">Explore food+one ↑</a></dd>
+</dl>
+</div></section>
+</main>
+<footer id="contact">
+  <div class="invitation">
+    <h2><button class="translate talk-ta" type="button" aria-pressed="false"><span>Let’s <em>talk.</em></span><span lang="ta" role="img" aria-label="வாங்க பேசலாம்"><svg aria-hidden="true" viewBox="0 0 653 94" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(7 0) skewX(-8)" d="M16 56C21 42 38 46 36 60C34 74 13 69 16 48C20 16 71 26 46 68L70 67L70 30
+M90 69L89 31L125 29M111 31L113 67
+M140 68L139 31Q160 32 180 29M158 32L158 56C158 36 190 37 176 67M157 68L195 67L194 29M166 13L168 14
+M256 29Q237 31 219 30L220 48M238 30L238 56C238 75 205 70 212 54Q215 47 225 48L247 47C264 45 263 73 246 68
+M319 21C332 22 332 39 320 39C306 39 311 17 323 23C294 11 278 61 311 68C335 74 335 47 320 50C309 52 312 65 322 68
+M346 29L348 68L386 67L385 30
+M446 29L411 31L412 48M429 31L430 54Q430 70 414 69C397 68 400 47 416 48L446 47
+M461 57C465 43 483 46 481 60C479 75 458 69 460 49C462 26 489 22 491 43L493 59C495 73 514 70 515 53Q517 42 510 29
+M533 68L532 31L567 30M554 32L555 67
+M582 31L583 68L630 67C642 19 605 20 605 44L606 66M604 13L605 14"/></svg></span></button></h2>
+    <p>Have a role in mind or an idea you’d like to build? I’d love to hear about it.</p>
+    <div class="topics" role="group" aria-label="Choose a subject">
+      <button aria-pressed="false">Say hello</button>
+      <button aria-pressed="false">Internship</button>
+      <button aria-pressed="false">Project question</button>
+    </div>
+    <a href="mailto:hassanabul9279@gmail.com">hassanabul9279@gmail.com</a>
+    <div class="links"><a href="https://github.com/abullgg">GitHub ↗</a><a href="https://www.linkedin.com/in/abul-hassangg/">LinkedIn ↗</a></div>
+  </div>
+  <form id="contact-form" aria-label="Contact Abul" action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="b7894e29-9911-4b16-b5df-84973da1684b">
+    <input type="hidden" name="from_name" value="Abul Hassan Portfolio">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+    <div class="letterhead">To Abul,
+      <svg aria-hidden="true" viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path stroke-dasharray="3 5" d="M3 46Q34 32 26 51C21 62 4 46 41 34"/>
+        <path fill="var(--third)" d="M34 23 85 4 70 51 55 36 45 45 45 30Z"/>
+        <path d="M45 30 85 4 55 36M45 45l6-12"/>
+      </svg>
+    </div>
+    <div class="sender">
+      <label>Name<input name="name" autocomplete="name" placeholder="Your name" maxlength="100" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@email.com" required></label>
+    </div>
+    <label>Subject <small>(optional)</small><input name="subject" maxlength="150" placeholder="Collaboration"></label>
+    <label>Message<textarea name="message" rows="4" maxlength="4000" placeholder="Tell me what you’d like to build together…" required></textarea></label>
+    <div class="dispatch"><button type="submit">Send message ↗</button><span role="status"></span></div>
+  </form>
+</footer>
+<script src="recruiter.js?v=web3forms3"></script>
+</body></html>

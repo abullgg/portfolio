@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abul Hassan — Cover study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151c1a;color:#121b27;font:16px Arial,sans-serif}
+button,a{color:inherit;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #ff5632;outline-offset:5px}
+main{height:100svh;min-height:480px;position:relative;overflow:hidden;isolation:isolate;--edge:clamp(20px,3.8vw,76px)}
+.cover,.cover img,.shade,.grain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cover{z-index:-4}
+#hills img{filter:saturate(.88) contrast(1.15) sepia(.19)}
+.shade{z-index:-3;background:linear-gradient(#ffffe41c,transparent 35%,#21160221 57%,#0d110dcf 100%)}
+.grain{z-index:4;opacity:.14;mix-blend-mode:overlay}
+header,footer,.brand,nav,.controls,.where,.bottom,.links{display:flex;align-items:center}
+header,footer{justify-content:space-between;position:absolute;left:var(--edge);right:var(--edge);z-index:1}
+header{top:clamp(16px,4vh,48px)}
+.brand{gap:12px;font-size:clamp(18px,1.68vw,28px);letter-spacing:-.065em;font-weight:800}
+.brand svg{width:48px;height:auto}
+nav{gap:clamp(22px,3.8vw,80px);font-size:clamp(16px,1.3vw,22px);font-weight:600;letter-spacing:-.04em}
+nav button{min-height:44px;letter-spacing:inherit}
+nav button:hover,.links a:hover,dialog a:hover{text-decoration:underline;text-underline-offset:5px}
+nav sup{font:11px monospace;margin-left:3px}
+.center{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:min(64vw,100vh,1000px);text-align:center;color:#fffbee;perspective:1300px}
+#turn{display:block;width:100%;position:relative;filter:drop-shadow(0 10px 9px #10151e66);cursor:pointer}
+#turn{perspective:clamp(740px,120vw,1800px)}
+#rotor{display:block;position:relative;transform-style:preserve-3d;animation:revolve 9s linear infinite}
+#rotor svg{width:100%;display:block;overflow:visible;pointer-events:none}
+#rotor svg:not(#mark){position:absolute;inset:0}
+#mark{transform:translateZ(var(--half))}
+#turn.paused #rotor{animation-play-state:paused}
+@keyframes revolve{from{transform:rotateX(-6deg) rotateY(-12deg)}to{transform:rotateX(-6deg) rotateY(348deg)}}
+.role{font:600 clamp(11px,1.02vw,16px) Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;text-shadow:0 1px 6px #131506;margin:1.5vh 0 0}
+footer{bottom:clamp(22px,5vh,64px);color:#fffdf1;align-items:end}
+.where{gap:14px}
+.where svg{width:44px}
+.location{font-size:17px;letter-spacing:-.03em;font-weight:bold}
+.location span{font:500 14px Nirmala UI,sans-serif}
+.meta{font:12px/1.5 'Courier New',monospace;letter-spacing:.05em;margin-top:4px}
+.controls{gap:12px}
+dialog{color:#171d23;background:#f7f2e6;border:none;width:min(530px,93%);padding:28px;box-shadow:0 18px 65px #0005;max-height:85svh}
+dialog::backdrop{background:#10192188;backdrop-filter:blur(6px)}
+dialog[open]{animation:show .25s ease-out}
+@keyframes show{from{opacity:0;transform:translateY(16px)}}
+.bottom{justify-content:space-between;border-bottom:1px solid;padding-bottom:10px;font:13px monospace;text-transform:uppercase}
+#close{font-size:26px;width:44px;height:44px}
+dialog h2{font:bold clamp(32px,6vw,54px)/1 Arial;letter-spacing:-.065em;margin:26px 0}
+dialog p{line-height:1.55}dialog a{color:#273e9b;font-weight:600;overflow-wrap:anywhere}
+.links{gap:24px;flex-wrap:wrap;margin-top:24px}
+details{border-top:1px solid #a99;padding:18px 0}
+summary{cursor:pointer;font-weight:bold;font-size:18px}
+@media(max-width:720px){
+.center{width:93vw;top:48%}.brand{font-size:0;gap:0}.brand svg{width:42px}
+nav{font-size:14px;gap:14px}.role{margin-top:14px;font-size:10px}
+.where{gap:7px}.where svg{display:none}.location{font-size:15px}.location span{display:block;font-size:12px}
+.meta{font-size:10px}
+}
+.where{text-align:left}
+.where:hover .location{text-decoration:underline}
+.controls{display:grid;justify-items:end;gap:4px}
+.controls button,.controls a{font:600 15px monospace;padding:5px 0}
+.controls a{font-weight:400;font-size:13px}
+.controls :hover{text-decoration:underline;text-underline-offset:4px}
+.demo{border:1px solid #273e9b;padding:14px;margin:16px 0;color:#152254;font:13px/1.6 monospace}
+.demo button{display:block;padding:9px;background:#273e9b;color:white;margin-top:10px}
+.demo output{display:block;white-space:pre-line}
+.stack{display:block;font:13px/1.5 monospace;margin:10px 0;color:#474d60}
+@media(max-width:480px){.controls button{font-size:12px}.controls a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none;transition:none!important}}
+/* Desktop study */
+header{left:0;right:0;top:0;padding:0 var(--edge);background:#f7f6eff2;border-bottom:1px solid #20242d;box-shadow:0 2px #fff6;z-index:20}
+.brand{font-size:17px}.brand svg{width:34px}
+nav{font-size:14px;gap:30px}
+footer{z-index:20;pointer-events:none}footer button,footer a{pointer-events:auto}
+.role{font: bold 14px/1.45 'Courier New',monospace;background:#203ec4;color:white;text-shadow:none;letter-spacing:0;text-transform:none;width:fit-content;margin:2vh auto 0;padding:1px 7px}
+.win{position:absolute;background:#fcfbf3;border:1px solid #151722;border-radius:5px;box-shadow:inset 0 0 0 2px white,2px 3px 0 #19192999,0 12px 25px #0002;color:#181825;user-select:none;z-index:3}
+.handle{display:flex;align-items:center;gap:6px;font: bold 12px/1.1 'Courier New',monospace;background:linear-gradient(#f7f7f5,#d4d5cf);border-bottom:1px solid;padding:6px;cursor:grab;touch-action:none;border-radius:5px 5px 0 0}
+.handle:active{cursor:grabbing}
+.handle:before,.handle:after{content:'';height:11px;flex:1;background:repeating-linear-gradient(#686968 0 1px,#fff 1px 2px)}
+.handle button{order:-1;border:1px solid #131312;background:#fffef8;line-height:13px;width:15px}
+.handle button:hover{color:white;background:#2542c2}
+#files{top:19%;left:6%;width:clamp(205px,18vw,264px)}
+#files button[data-panel]{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 12px;font:13px 'Courier New',monospace}
+#files button[data-panel]:hover{background:#2147c2;color:white}
+.folder{width:22px;height:15px;background:linear-gradient(#bee0ff,#75a8ec);border:1px solid #193e70;position:relative;box-shadow:inset 1px 1px white}
+.folder:before{content:'';position:absolute;top:-5px;left:-1px;width:9px;height:3px;background:#a6cbff;border:1px solid #193e70;border-bottom:0}
+.status{font:11px monospace;border-top:1px solid #aaa;color:#4b4b59;padding:5px 10px}
+#watch{top:15%;right:8%;width:146px;text-align:center}
+#watch svg{width:90%;margin:6px auto 0;display:block;filter:drop-shadow(0 2px 1px #141a2226)}
+#watch small{display:block;font:11px monospace;padding:3px 0 9px}
+#lens{right:4%;bottom:21%;width:clamp(190px,18vw,285px)}
+.view{position:relative;background:url(valparai.jpg) 28% 73%/320% auto;aspect-ratio:1.65;margin:4px;display:grid;place-items:center;image-rendering:pixelated;cursor:crosshair}
+.view:after{content:'+';font:28px monospace;color:#fff;mix-blend-mode:difference}
+#memo{left:12%;bottom:20%;background:#fff2a2;transform:rotate(-6deg);border:none;border-radius:0;padding:15px;width:185px;box-shadow:0 5px 15px #0004}
+#memo .handle{background:none;border:none;padding:0 0 12px}
+#memo .handle:before,#memo .handle:after{background:none;height:1px}
+#memo a{font:bold italic 24px/1.15 Arial;letter-spacing:-1px}
+#memo a:hover{color:#203ec4}
+#memo span{display:block;font:15px 'Nirmala UI',sans-serif;color:#203ec4;margin-bottom:3px}
+#desktop{border:1px solid #fff9;padding:7px 10px;background:#181a2344;font:12px monospace}
+.win[hidden]{display:none}
+@media(max-width:900px){
+#files{left:4%;top:12%}#watch{right:4%;top:10%;width:115px}#lens{bottom:16%}#memo{left:6%;bottom:17%;width:154px;padding:10px}
+#memo a{font-size:19px}.brand{font-size:0}nav{gap:18px}
+}
+@media(max-width:660px){
+#files{width:180px;top:12%}#files button[data-panel]{padding:6px 8px;font-size:11px}
+.folder{width:17px;height:12px}
+#files .status{display:none}#watch{width:106px;top:15%}
+#lens{width:142px;bottom:17%}#memo{width:130px;bottom:19%;left:5%}
+#memo a{font-size:16px}#memo span{font-size:12px}
+.handle{font-size:10px;padding:4px;gap:3px}
+.center{width:min(90vw,55svh);top:49%}.role{font-size:12px;margin-top:0}
+footer{bottom:14px}#desktop{font-size:11px}
+}
+@media(max-height:640px){
+#files{top:11%}#files button[data-panel]{padding:5px 7px}
+#watch{width:100px;top:11%}#lens{width:128px;bottom:17%}
+#memo{bottom:18%;padding:7px;width:127px}#memo a{font-size:16px}
+}
+@media(max-height:560px) and (max-width:660px){#watch,#memo{display:none}#files{top:10%}#lens{bottom:17%;width:110px}}
+html{scroll-behavior:smooth}
+body:has(dialog[open]){overflow:hidden}
+main{position:sticky;top:0;z-index:0}
+.tab{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:#f5f3e9;border:1px solid #151722;border-bottom:0;border-radius:6px 6px 0 0;padding:11px 24px;font:bold 13px monospace;z-index:22}
+.tab:hover,nav a:hover{text-decoration:underline}
+#archive{position:relative;z-index:1;color:#152f9f;background:#f5f3e9;min-height:100svh;overflow:clip;box-shadow:0 -10px 40px #0003}
+.bar,.end,.title,.row,.rowlinks{display:flex;align-items:center;justify-content:space-between}
+.bar{position:sticky;top:0;z-index:1;border-block:1px solid #151722;background:linear-gradient(#f7f7f5,#d4d5cf);padding:0 16px;gap:12px;font:bold 13px monospace;color:#171923}
+.bar a{font-size:24px;padding:5px 10px;order:-1}
+.bar:before,.bar:after{content:'';flex:1;height:13px;background:repeating-linear-gradient(#686968 0 1px,#fff 1px 2px)}
+.bar span:last-child{order:1}
+.paper{width:min(1150px,90%);margin:auto}
+.title{padding:clamp(36px,7vw,98px) 0 32px;align-items:baseline;flex-wrap:wrap;gap:14px;border-bottom:4px solid}
+.title h2{font: bold clamp(42px,9.6vw,132px)/.92 Arial;letter-spacing:-.085em;margin:0}
+.title span{font:bold clamp(18px,2.8vw,38px) 'Nirmala UI',sans-serif}
+.row{gap:4vw;border-bottom:1px solid;padding:clamp(32px,5vw,72px) 0}
+.row svg{width:19%;flex:none;overflow:visible}
+.copy{flex:1;min-width:0}
+.row small,.rowlinks,.end{font: bold 14px/1.5 'Courier New',monospace}
+.row h3{font: bold clamp(30px,4.4vw,60px)/1 Arial;margin:12px 0;letter-spacing:-.065em}
+.row p{max-width:49ch;color:#24272f;font:17px/1.45 Arial;margin:16px 0 0}
+.rowlinks{align-items:flex-start;gap:14px;flex-direction:column}
+.rowlinks button{background:#152f9f;color:#fff;padding:10px 16px}
+.rowlinks a,.end a,.end button{padding:10px 0}
+.rowlinks button:hover{background:#142159}
+#archive a:hover,.end button:hover{text-decoration:underline}
+.end{padding:35px 0}
+@media(max-width:720px){
+ .tab{font-size:11px;padding:9px 12px}
+ footer{bottom:13px}.tab{padding:8px 10px}
+ #lens{bottom:17%}
+ .row{display:grid;grid-template-columns:1fr 24%;gap:16px 10px}
+ .row svg{width:100%;grid-area:1/2}
+ .copy{display:contents}
+ .copy h3{grid-area:1/1;margin:0;overflow-wrap:anywhere}
+ .copy p,.copy small,.rowlinks{grid-column:1/-1;margin:0}
+ .rowlinks{flex-direction:row;align-items:center}
+ .row small{font-size:12px}
+ .title{padding-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Aqua casework */
+#files,#lens,#reader,#client{
+ background:linear-gradient(120deg,#ffffff9c,transparent 38%),repeating-linear-gradient(0deg,#e2faffb8 0 1px,#bfeaf7b8 1px 3px);
+ backdrop-filter:blur(13px) saturate(145%);
+ border:1px solid #184860;border-radius:10px;
+ box-shadow:inset 0 0 0 1px #fff9,inset 0 -3px 6px #16739f55,1px 3px 1px #10334455,0 12px 25px #0002;
+}
+:is(#files,#lens) .handle,#reader .bottom,#client .bottom{
+ background:linear-gradient(#85cbdf,#e6ffff 8%,#8fddef 35%,#41acca 52%,#83e1fa 95%);
+ border-radius:9px 9px 0 0;border-color:#337a9c;
+}
+:is(#files,#lens) .handle:before,:is(#files,#lens) .handle:after{background:repeating-linear-gradient(#195c8066 0 1px,#fff6 1px 2px)}
+:is(#files,#lens) .status{color:#0c3251;border-color:#4c8ca5}
+#floppy{position:absolute;top:43%;left:5%;width:clamp(96px,min(13vw,16svh),168px);touch-action:none;transform:rotate(10deg);filter:drop-shadow(3px 6px 4px #061d3380);transition:transform .2s}
+#floppy:hover,#floppy:focus-visible{transform:rotate(3deg) scale(1.06)}
+#floppy svg{width:100%;display:block;pointer-events:none}
+#reader{position:fixed;inset:12px 12px 12px auto;margin:0;width:min(730px,calc(100vw - 24px));height:calc(100dvh - 24px);max-height:none;max-width:none;padding:0;overflow:hidden}
+#reader[open]{display:flex;flex-direction:column;animation:slide .27s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}
+#reader .bottom{font:bold 14px monospace;text-transform:none;padding:0 8px 0 16px}
+#reader button{font-size:26px;width:44px;height:44px}
+#reader iframe{border:none;flex:1;width:100%;background:#e1edf2}
+#reader a{color:#0f3854;text-align:right;padding:13px 16px;font:bold 13px monospace}
+@media(max-width:900px){#floppy{top:41%;left:4%;width:11vw}}
+@media(max-width:660px){
+ #floppy{top:auto;bottom:17%;left:39%;width:21%}
+ #memo{left:3%;width:33%;padding:7px}
+ #lens{right:3%;width:34%}
+ #lens .status{font-size:9px;padding:4px}
+}
+@media(max-width:660px) and (max-height:560px){#floppy{left:6%;width:19%}}
+@media(prefers-reduced-motion:reduce){#reader[open]{animation:none}}
+/* Contact request client */
+#client{padding:0;width:min(690px,95vw);max-height:94dvh;color:#092e49;overscroll-behavior:contain}
+#client::backdrop{background:#06152559;backdrop-filter:blur(3px)}
+#client .bottom{padding:0 12px 0 18px;position:sticky;top:0;z-index:2;text-transform:none;gap:8px}
+#client h2{font:bold 14px monospace;letter-spacing:0;margin:0}
+#client .bottom button{font-size:24px;width:40px;height:40px}
+#client form{margin:0;padding:clamp(12px,3vw,24px)}
+#client p{margin:0 0 14px;font:15px/1.4 Arial,sans-serif}
+.request,.apiTabs,.direct{display:flex;align-items:center}
+.request{border-radius:7px;background:#ffffffde;box-shadow:inset 0 1px 4px #11355b55;border:1px solid #407895;font:bold 14px monospace}
+.request strong{color:#a33605;border-right:1px solid #abc5d6;padding:5px 14px}
+.request code{flex:1;padding:0 12px;white-space:nowrap}
+#send{padding:12px 22px;background:linear-gradient(#8ce6ff,#218bea 48%,#0057be 51%,#027bd5);color:white;border:1px solid #064b90;text-shadow:0 1px 2px #063257;border-radius:6px;box-shadow:inset 0 1px 2px #fff9}
+#send:hover{filter:brightness(1.12)}
+#send:active{filter:brightness(.85)}
+#send:disabled{opacity:.66;cursor:wait}
+.apiTabs{gap:20px;margin-top:10px;border-bottom:1px solid #5489a2}
+.apiTabs button{font:bold 13px monospace;border-bottom:3px solid transparent;padding:13px 0 9px}
+.apiTabs button[aria-pressed=true]{border-color:#c4410a}
+.apiTabs button:hover{color:#0045b0}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0}
+#fields label{min-width:0;font:bold 13px monospace}
+#fields label:last-child{grid-column:1/-1}
+#fields input,#fields textarea,#client pre{box-sizing:border-box;border-radius:4px;background:#ffffffde;border:1px solid #6291ac;box-shadow:inset 1px 2px 3px #23385222;padding:10px;color:#102d44;width:100%;font:15px/1.35 Arial,sans-serif;display:block;margin-top:5px}
+#fields textarea{min-height:104px;resize:vertical}
+#client pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace;min-height:211px;margin:16px 0;max-height:38vh;overflow:auto}
+#client [hidden]{display:none}
+.reply{border:1px solid #6998ae;border-radius:5px;background:#e7f6ffb8;padding:12px;font:13px/1.5 monospace}
+.reply b{display:flex;align-items:center;gap:8px}
+.reply b:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--light,#8498a5);box-shadow:inset 0 1px 2px #0006,0 1px white}
+.reply output{display:block;margin-top:4px;overflow-wrap:anywhere}
+.direct{justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;font:13px/1.5 monospace}
+.direct a{color:#0e4083}
+@media(max-width:560px){
+ #fields{grid-template-columns:1fr;gap:10px;padding:12px 0}
+ #fields input,#fields textarea{font-size:16px}
+ .request{font-size:12px}
+ .request strong,.request code{padding:4px 7px}
+ #send{padding:12px 10px}
+ .apiTabs{gap:14px}
+ #client h2{font-size:12px}
+}
+</style>
+<div id="top"></div><main>
+<div class="cover" id="hills"><img src="valparai.jpg" alt="Valparai hills photographed by Timothy A. Gonsalves"></div>
+<div class="shade"></div>
+<svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+<header>
+<button class="brand" data-panel="about" aria-label="About Abul Hassan"><svg viewBox="0 0 58 36" fill="currentColor" aria-hidden="true"><path d="M0 31 21 4h12l-5 27h-9l1-5h-7l-4 5zm17-11h5l1-8zM31 31l6-27h9l-2.2 10h4L50 4h8l-6 27h-8l2.3-10h-4L40 31z" fill-rule="evenodd"/></svg>Abul Hassan</button>
+<nav><a href="#archive">Projects<sup>03</sup></a><button data-panel="about">About</button><button data-panel="contact">Contact ↗</button></nav>
+</header>
+<div class="center">
+<button id="turn" title="Pause rotation" aria-label="Pause rotation">
+<span id="rotor" aria-hidden="true">
+<svg id="mark" viewBox="0 0 670 270" aria-hidden="true">
+<defs>
+<linearGradient id="metal" x2="0" y2="1">
+<stop stop-color="#545a65"/><stop offset=".055" stop-color="white"/><stop offset=".16" stop-color="#aabbcb"/><stop offset=".32" stop-color="#f8fcff"/><stop offset=".49" stop-color="#e1e9f1"/><stop offset=".54" stop-color="#7c8995"/><stop offset=".555" stop-color="#222a33"/><stop offset=".63" stop-color="#444343"/><stop offset=".74" stop-color="#ccbda8"/><stop offset=".83" stop-color="#fffaee"/><stop offset=".94" stop-color="#b3b6ba"/><stop offset="1" stop-color="#fff"/>
+</linearGradient>
+<linearGradient id="rim" x2="0.2" y2="1"><stop stop-color="#fff"/><stop offset=".31" stop-color="#242634"/><stop offset=".48" stop-color="#fff"/><stop offset=".7" stop-color="#575353"/><stop offset="1" stop-color="white"/></linearGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#eef0eb"/><stop offset=".27" stop-color="#242b37"/><stop offset=".48" stop-color="#97a0ac"/><stop offset=".67" stop-color="#242227"/><stop offset=".92" stop-color="#706b65"/><stop offset="1" stop-color="#18191b"/></linearGradient>
+<g id="letters" fill-rule="evenodd">
+<path d="M225 92v110h-49v-12q-13 16-38 16-47 0-47-55 0-64 55-64 22 0 30 14v-9zm-49 51q0-20-16-20-19 0-19 27 0 20 16 20 19 0 19-27Z"/>
+<path d="M234 54h50v47q11-14 34-14 46 0 46 53 0 66-53 66-23 0-29-16v12h-48zm49 96q0 20 15 20 17 0 17-27 0-20-15-20-17 0-17 27Z"/>
+<path d="M372 92h50v61q0 15 12 15 16 0 16-22V92h50v110h-49v-14q-12 18-38 18-41 0-41-40Z"/>
+<path d="M510 54h51v148h-51z"/>
+</g>
+<path id="spark" d="M0-32Q1-2 27 0Q1 1 0 32Q-1 1-27 0Q-1-1 0-32" fill="white"/>
+</defs>
+<g id="face" transform="rotate(-6 335 135)">
+<g transform="translate(46 0) skewX(-16)" stroke-linejoin="round">
+
+<use href="#letters" fill="#323741" stroke="#171b22" stroke-width="7"/>
+<use href="#letters" fill="url(#metal)" stroke="url(#rim)" stroke-width="5"/>
+<use href="#letters" fill="url(#metal)" stroke="#fafaff" stroke-width="1"/>
+</g>
+<use href="#spark" x="271" y="53"/><use href="#spark" transform="translate(480 91) scale(.66)"/>
+<text x="601" y="75" font-family="Arial" font-size="31" font-weight="bold" fill="#fff">™</text>
+</g>
+</svg>
+</span>
+</button>
+<h1 class="role">Backend Developer</h1>
+</div>
+<section class="win" id="files">
+<div class="handle">Projects<button aria-label="Close projects window">×</button></div>
+<button data-panel="work" data-project="0"><i class="folder"></i>cmnty-backend</button>
+<button data-panel="work" data-project="1"><i class="folder"></i>rag-doc-assist</button>
+<button data-panel="work" data-project="2"><i class="folder"></i>PhishGuard</button>
+<div class="status">3 folders</div></section>
+<section class="win" id="watch">
+<div class="handle">Clock<button aria-label="Close clock">×</button></div>
+<svg viewBox="0 0 736 896" role="img" aria-label="Coimbatore local time">
+<image href="tank-dial.jpg" width="736" height="896"/>
+<text id="day" x="674" y="474" fill="#121728" font-family="Georgia,serif" text-anchor="middle" font-size="72"></text>
+<g transform="rotate(-11 368 300)">
+ <path fill="#191724" opacity=".23" d="M191 258h364v114H191z"/>
+ <rect x="185" y="248" width="360" height="106" fill="#f7be65" transform="rotate(15 368 300)"/>
+ <path fill="#fff29f" d="M179 239h376v94l-24 25H179z"/>
+ <path fill="#f7dc71" d="M531 358v-25h24z"/>
+ <g lang="ta" aria-label="கார்டியே" transform="translate(214 265) skewX(-9) scale(.91 1)" fill="none" stroke="#193b9a" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">
+  <title>கார்டியே</title>
+  <!-- Freehand lettering, in the order of the pen strokes. -->
+  <path d="M41 18Q23 21 8 19L10 34M26 20C25 32 33 51 14 51C-1 51 0 36 12 35L34 34C49 33 48 54 34 50"/>
+  <path d="M59 52Q56 34 57 20Q75 20 89 18M78 19L80 49"/>
+  <path d="M104 50Q101 34 103 22L136 20M124 22L126 51Q121 57 111 62"/>
+  <path d="M117 7Q114 3 119 3Q124 4 120 8Z" fill="#193b9a" stroke-width="4"/>
+  <path d="M150 18Q149 35 153 49L205 46M195 62L191 24C188 9 160 16 174 35Q179 43 193 47"/>
+  <path d="M240 29C259 31 256 8 236 13C208 20 215 51 242 51C261 51 255 33 244 39Q237 44 243 51M239 28Q232 24 237 17"/>
+  <path d="M268 21Q267 33 270 45C274 57 292 52 290 38L288 18Q289 37 293 51Q314 49 329 50L326 17"/>
+</g>
+</g>
+<g fill="#142859" stroke="#07132e" stroke-width="4">
+ <path id="hour" d="M368 310l16 49-10 114h-12l-10-114Z"/>
+ <path id="minute" d="M368 245l11 64-6 169h-10l-6-169Z"/>
+ <path id="second" d="M368 510V229" stroke-width="5"/>
+ <circle cx="368" cy="451" r="18"/><circle cx="368" cy="451" r="7" fill="#edf0fc"/>
+</g></svg>
+<small lang="ta">கோயம்புத்தூர்</small></section>
+<section class="win" id="lens"><div class="handle">valparai.jpg<button aria-label="Close photo viewer">×</button></div>
+<div class="view" title="Move across the photo to explore"></div><div class="status">1280 × 720 · 320%</div></section>
+<section class="win" id="memo"><div class="handle">note<button aria-label="Close note">×</button></div><a href="mailto:hassanabul9279@gmail.com"><span lang="ta">வணக்கம்!</span>Say hello ↗</a></section>
+<button id="floppy" style="z-index:3" title="Preview résumé" aria-label="Preview résumé" aria-haspopup="dialog">
+<svg viewBox="0 0 180 183" aria-hidden="true">
+ <defs>
+  <linearGradient id="plastic" x2=".9" y2="1">
+   <stop stop-color="#93ffff" stop-opacity=".89"/><stop offset=".3" stop-color="#00a9dc" stop-opacity=".77"/><stop offset=".76" stop-color="#005ca6" stop-opacity=".8"/><stop offset="1" stop-color="#37e6fd" stop-opacity=".87"/>
+  </linearGradient>
+  <linearGradient id="shutter"><stop stop-color="#808a97"/><stop offset=".11" stop-color="#e6edf1"/><stop offset=".37" stop-color="#adb5bd"/><stop offset=".69" stop-color="#fff"/><stop offset="1" stop-color="#8b959e"/></linearGradient>
+  <pattern id="ribs" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke="#fff" opacity=".26"/></pattern>
+ </defs>
+ <path d="M4 7Q4 3 9 3H158L176 21V175Q176 179 172 179H8Q4 179 4 175Z" fill="url(#plastic)" stroke="#043d66" stroke-width="3"/>
+ <circle cx="90" cy="90" r="78" fill="#02396c" fill-opacity=".53" stroke="#7dfaff" stroke-width="2"/>
+ <circle cx="90" cy="90" r="71" fill="none" stroke="#009fc3" stroke-width="6"/>
+ <circle cx="90" cy="90" r="34" fill="#7ecbe1" fill-opacity=".36" stroke="#084674" stroke-width="3"/>
+ <circle cx="90" cy="90" r="23" fill="#066e9a" stroke="#8cefff"/>
+ <path d="M7 174V6H157L173 22V174Z" fill="url(#ribs)" stroke="#b5ffff" stroke-width="1.6"/>
+ <path d="M27 4v60h122V4M16 79v78m148-78v78M12 29h11m-6-7-6 7 6 7" fill="none" stroke="#035884" stroke-width="3"/>
+ <path fill="url(#shutter)" stroke="#455668" stroke-width="1.6" fill-rule="evenodd" d="M43 2H145V56Q145 61 141 61H47Q43 61 43 57ZM110 10H134V53H110Z"/>
+ <path d="M46 57V4h97M109 8h27v46" stroke="#fff" fill="none" opacity=".8"/>
+ <text x="54" y="49" fill="#66717e" font-family="Arial" font-weight="900" font-size="17" font-style="italic">HD</text>
+ <path d="M10 161h12v10H10zM158 161h12v10h-12z" stroke="#8dedff" fill="#032537"/>
+ <rect x="26" y="83" width="128" height="94" rx="5" fill="#003865" stroke="#a2eefb"/>
+ <rect x="29" y="86" width="122" height="89" rx="3" fill="#fff7dc"/>
+ <path d="M29 92h122M29 96h122" stroke="#f55c27" stroke-width="3"/>
+ <path d="M33 118h114M33 142h114" stroke="#bfc8cc"/>
+ <g transform="translate(47 105) rotate(-6 42 20) skewX(-13)" fill="none" stroke="#163693" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 29Q14-4 20 0L23 30M3 20 28 14M33 29C36 5 48-8 47 2S31 32 37 24C49 7 57 25 38 30M57 15Q51 44 71 14Q66 38 79 25C102-8 84-8 79 19Q74 39 94 24M13 39Q60 31 91 35"/>
+ </g>
+ <text x="90" y="164" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="18" fill="#0c204a">RÉSUMÉ.PDF</text>
+</svg></button>
+<footer>
+<button class="where" data-panel="credits" title="Photograph credits"><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g transform="rotate(22 25 25)"><circle cx="25" cy="25" r="22"/><ellipse cx="25" cy="25" rx="11" ry="22"/><path d="M3 25h44M25 3v44M6 14q19 8 38 0M6 36q19-8 38 0"/></g></svg>
+<span><span class="location">Coimbatore <span lang="ta">கோயம்புத்தூர்</span></span><br><span class="meta"><time></time> IST</span></span></button>
+<div class="controls"><button id="desktop">Hide windows</button><a href="https://github.com/abullgg">GitHub ↗</a></div>
+</footer>
+<a href="#archive" class="tab">Projects ↓</a></main>
+<section id="archive" aria-label="Selected projects">
+<div class="bar"><a href="#top" aria-label="Back to desktop">×</a><span>Abul Hassan / Projects</span><span>03</span></div>
+<div class="paper">
+<div class="title"><h2>Selected work</h2><span lang="ta">திட்டங்கள்</span></div>
+<div id="rows"></div>
+<div class="end"><a href="#top">↑ Desktop</a><button data-panel="contact">Contact ↗</button></div>
+</div>
+</section>
+<dialog aria-labelledby="panel-title"><div class="bottom"><span>Abul Hassan / <span lang="ta">அபுல் ஹசன்</span></span><button id="close" aria-label="Close">×</button></div><article></article></dialog>
+<dialog id="reader" aria-label="Résumé preview">
+<div class="bottom"><span>Abul Hassan / Résumé.pdf</span><button aria-label="Close résumé preview">×</button></div>
+<iframe title="Abul Hassan’s résumé"></iframe>
+<a href="https://drive.google.com/file/d/1N3kH4jjJiE2oCB40Sh09ejhF7Tya0WNO/view" target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
+</dialog>
+<template id="work"><h2>Selected work</h2>
+<details open><summary>01　cmnty-backend</summary><span class="stack">Java · Spring Boot · PostgreSQL</span><p>An event registration API that uses database locks to keep two people from booking the last place at the same time.</p>
+<div class="demo">Lock simulation · 1 spot / 2 requests
+<output aria-live="polite"></output>
+<button id="run">Run simulation →</button></div><a href="https://github.com/abullgg/cmnty">GitHub ↗</a></details>
+<details><summary>02　RAG Document Assistant</summary><span class="stack">FastAPI · FAISS · Ollama</span><p>Ask questions about PDFs and text files on your own machine. FAISS and BM25 find relevant passages for a local language model.</p><a href="https://github.com/abullgg/RAG_Doc_Assist">GitHub ↗</a></details>
+<details><summary>03　PhishGuard</summary><span class="stack">Python · Django · scikit-learn</span><p>A Django app that analyzes URL patterns to flag potential phishing links.</p><a href="https://github.com/abullgg/Phishgaurd">GitHub ↗</a></details></template>
+<template id="about"><h2>Abul Hassan</h2><p>I’m a backend developer. I build APIs with Java and Spring Boot and work on machine learning applications in Python.</p><div class="links"><button id="preview-link" style="color:#273e9b;font-weight:bold">Preview résumé →</button><a href="https://github.com/abullgg">GitHub ↗</a></div></template>
+<dialog id="client" aria-labelledby="client-title">
+ <div class="bottom"><h2 id="client-title">↗ Contact API / <span lang="ta">பேசலாம்</span></h2><button type="button" aria-label="Close contact">×</button></div>
+ <form id="messageForm" action="https://formsubmit.co/ajax/hassanabul9279@gmail.com" method="post" novalidate>
+  <p>Open to internships and collaborations. Send me a message via FormSubmit.</p>
+  <div class="request"><strong>POST</strong><code title="Contact request">/api/v1/contact</code><button id="send" type="submit" aria-label="Send message">Send ↗</button></div>
+  <div class="apiTabs" role="group" aria-label="Request view">
+   <button type="button" aria-pressed="true" data-mode="body">Body</button>
+   <button type="button" aria-pressed="false" data-mode="json">JSON</button>
+   <button type="button" aria-pressed="false" data-mode="headers">Headers</button>
+  </div>
+  <div id="fields">
+   <label>Name<input name="name" required autocomplete="name" maxlength="100" placeholder="Your name"></label>
+   <label>Email<input type="email" required name="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></label>
+   <label>Message<textarea name="message" required maxlength="5000" placeholder="What would you like to build?"></textarea></label>
+  </div>
+  <pre hidden id="inspect" tabindex="0"></pre>
+  <div class="reply" role="status"><b>Response</b><output id="result">Ready. Send a message to see the response.</output></div>
+  <div class="direct"><a href="mailto:hassanabul9279@gmail.com">hassanabul9279@gmail.com ↗</a><a href="https://www.linkedin.com/in/abul-hassangg/">LinkedIn ↗</a></div>
+ </form>
+</dialog>
+<template id="credits"><h2>Photo credits</h2><p>Coimbatore district, Tamil Nadu<br><a href="https://commons.wikimedia.org/wiki/File:Rolling_Hills_Valparai_Tamil_Nadu_Feb26_A7CR_10511.jpg">Rolling Hills, Valparai</a> by Timothy A. Gonsalves, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Crop and colour treatment shown under the same license.</p></template>
+<script>
+const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog'),mark=$('#mark');
+// Closely spaced cross sections keep the chrome sides visible edge-on.
+const rotor=$('#rotor'), turn=$('#turn');
+function buildSides(width){
+ const half=Math.max(7,width*.022);
+ rotor.style.setProperty('--half',half+'px');
+ rotor.querySelectorAll('.slice').forEach(layer=>layer.remove());
+ const count=Math.ceil(half*2.4);
+ const layers=[];
+ for(let i=1;i<=count;i++){
+   const z=half-2*half*i/count;
+   const art=i===count ? '<use href="#face"/>' :
+    '<use href="#letters" transform="rotate(-6 335 135) translate(46 0) skewX(-16)" fill="url(#edge)" stroke="url(#edge)" stroke-width="6" stroke-linejoin="round"/>';
+   layers.push('<svg class="slice" viewBox="0 0 670 270" style="transform:translateZ('+z+'px)">'+art+'</svg>');
+ }
+ rotor.insertAdjacentHTML('beforeend',layers.join(''));
+}
+new ResizeObserver(([entry])=>buildSides(entry.contentRect.width)).observe(turn);
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const calendar=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit'});
+function updateTime(){
+ const instant=new Date();
+ const now=clock.format(instant);
+ $('#day').textContent=calendar.format(instant);
+ $('time').textContent=now;
+ const [h,m,s]=now.split(':').map(Number);
+ [h*30+m/2,m*6+s/10,s*6].forEach((angle,i)=>$('#'+['hour','minute','second'][i]).setAttribute('transform','rotate('+angle+' 368 451)'));
+}
+updateTime();setInterval(updateTime,1000);
+// Build the archive from the same project descriptions as the desktop.
+const repeat=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
+const graphics=[
+ repeat(13,i=>'<ellipse cx="60" cy="'+(23+6*i)+'" rx="48" ry="16"/>'),
+ repeat(16,i=>'<rect x="25" y="25" width="70" height="70" transform="rotate('+i*4+' 60 60)"/>'),
+ repeat(18,i=>'<ellipse cx="60" cy="60" rx="52" ry="19" transform="rotate('+i*10+' 60 60)"/>')
+];
+$('#work').content.querySelectorAll('details').forEach((detail,i)=>{
+ const name=detail.querySelector('summary').textContent.slice(3);
+ const row=document.createElement('div');
+ row.className='row';
+ row.innerHTML='<svg aria-hidden="true" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.25">'+graphics[i]+'</svg>'+
+ '<div class="copy"><small>0'+(i+1)+' / '+detail.querySelector('.stack').textContent+'</small><h3>'+name+'</h3>'+detail.querySelector('p').outerHTML+'</div>'+
+ '<div class="rowlinks"><button data-panel="work" data-project="'+i+'" aria-label="Open '+name+'">Open →</button>'+detail.querySelector('a').outerHTML+'</div>';
+ $('#rows').append(row);
+});
+document.querySelectorAll('[data-panel]').forEach(btn=>btn.onclick=()=>{
+ if(btn.dataset.panel==='contact'){openClient();return}
+ $('article').replaceChildren($('#'+btn.dataset.panel).content.cloneNode(true));
+ $('article h2').id='panel-title';dialog.showModal();
+ if(btn.dataset.project!==undefined)document.querySelectorAll('article details').forEach((d,i)=>d.open=i===Number(btn.dataset.project));
+});
+$('#close').onclick=()=>dialog.close();
+dialog.onclick=e=>{const r=dialog.getBoundingClientRect(); if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) dialog.close()};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function setPaused(paused){
+ turn.classList.toggle('paused',paused);
+ turn.title=paused?'Resume rotation':'Pause rotation';
+ turn.setAttribute('aria-label',turn.title);
+}
+setPaused(reduced.matches);
+reduced.onchange=()=>setPaused(reduced.matches);
+turn.onclick=()=>setPaused(!turn.classList.contains('paused'));
+// Local illustration only. No requests are sent to the project.
+dialog.addEventListener('click',event=>{
+ const button=event.target;
+ if(button.id!=='run'||button.disabled)return;
+ const out=dialog.querySelector('output');
+ button.disabled=true;
+ let available=1;
+ const steps=[
+  ()=> 'A locks the event row. B waits.',
+  ()=> { available--;return 'A books the spot and releases the lock.'; },
+  ()=> available===0?'B checks capacity. Event full.':'B books a spot.'
+ ];
+ out.textContent='';
+ steps.forEach((step,i)=>setTimeout(()=>{
+  out.textContent+=(i?'\n':'')+step();
+  if(i===steps.length-1){button.disabled=false;button.textContent='Run again ↻'}
+ },reduced.matches?0:i*800));
+});
+const disk=$('#floppy'), reader=$('#reader');
+function previewResume(){
+ const frame=reader.querySelector('iframe');
+ if(!frame.hasAttribute('src'))frame.src=reader.querySelector('a').href.replace('/view','/preview');
+ reader.showModal();
+}
+reader.querySelector('button').onclick=()=>reader.close();
+reader.onclick=e=>{if(e.target===reader)reader.close()};
+dialog.addEventListener('click',e=>{if(e.target.id==='preview-link')previewResume()});
+let wasDragged=false;
+disk.onclick=e=>{if(!e.detail||!wasDragged)previewResume()};
+const windows=[...document.querySelectorAll('.win'),disk];
+const restore=$('#desktop');
+function label(){restore.textContent=windows.some(w=>w.hidden)?'Restore windows':'Hide windows'}
+function resetPosition(w){w.style.left=w.style.top=w.style.bottom=w.style.right=''}
+restore.onclick=()=>{
+ const show=windows.some(w=>w.hidden);
+ windows.forEach(w=>{w.hidden=!show;resetPosition(w)});
+ label();
+};
+window.addEventListener('resize',()=>windows.forEach(resetPosition));
+windows.forEach(w=>{
+ const handle=w===disk?disk:w.querySelector('.handle');
+ if(w!==disk)handle.querySelector('button').onclick=()=>{w.hidden=true;label()};
+ w.onpointerdown=()=>windows.forEach(item=>item.style.zIndex=item===w?10:3);
+ handle.onpointerdown=e=>{
+  if(e.target!==handle)return;
+  const startX=e.clientX,startY=e.clientY;
+  if(w===disk)wasDragged=false;
+  const dx=e.clientX-w.offsetLeft,dy=e.clientY-w.offsetTop;
+  handle.setPointerCapture(e.pointerId);
+  handle.onpointermove=event=>{
+   if(!handle.hasPointerCapture(event.pointerId))return;
+   if(w===disk){
+    if(!wasDragged && Math.hypot(event.clientX-startX,event.clientY-startY)<6)return;
+    wasDragged=true;
+   }
+   w.style.right=w.style.bottom='auto';
+   w.style.left=Math.max(6,Math.min(main.clientWidth-w.offsetWidth-6,event.clientX-dx))+'px';
+   w.style.top=Math.max(52,Math.min(main.clientHeight-w.offsetHeight-76,event.clientY-dy))+'px';
+  }
+ }
+});
+$('.view').onpointermove=e=>{
+ const r=e.currentTarget.getBoundingClientRect();
+ e.currentTarget.style.backgroundPosition=100*(e.clientX-r.left)/r.width+'% '+100*(e.clientY-r.top)/r.height+'%';
+};
+// Keep native scrolling. The archive slides over the receding desktop.
+const archive=$('#archive'), center=$('.center'), rows=[...document.querySelectorAll('.row')];
+let scheduled=false;
+function scrollFrame(){
+ scheduled=false;
+ const vh=innerHeight;
+ const progress=Math.min(1,Math.max(0,1-archive.getBoundingClientRect().top/vh));
+ const t=reduced.matches?0:progress;
+ main.inert=archive.getBoundingClientRect().top<=1;
+ rotor.style.animationPlayState=main.inert?'paused':'';
+ center.style.scale=1-t*.3;
+ center.style.transformOrigin='0 0';
+ center.style.translate='0 '+(-t*32)+'vh';
+
+ windows.forEach((win,i)=>{
+   const x=[-40,36,26,-28,-35][i]*t;
+   win.style.translate=x+'vw '+(-t*(i<2?20:38))+'vh';
+   win.style.rotate=(i%2?1:-1)*t*18+'deg';
+ });
+ rows.forEach((row,i)=>{
+   const offset=reduced.matches?0:Math.max(0,Math.min(1,(row.getBoundingClientRect().top/vh-.45)*2));
+   row.querySelector('svg').style.transform='rotate('+(offset*65*(i%2?1:-1))+'deg) scale('+(1-.25*offset)+')';
+ });
+}
+function scheduleScroll(){if(!scheduled){scheduled=true;requestAnimationFrame(scrollFrame)}}
+addEventListener('scroll',scheduleScroll,{passive:true});
+addEventListener('resize',scheduleScroll);
+reduced.addEventListener('change',scheduleScroll);
+scrollFrame();
+// The displayed route is a portfolio alias. The request goes to the original form provider.
+const client=$('#client'),form=$('#messageForm'),send=$('#send'),result=$('#result');
+const fields=[...form.querySelectorAll('input,textarea')];
+const requestHeaders={'Content-Type':'application/json',Accept:'application/json'};
+let mode='body';
+function payload(){
+ return {...Object.fromEntries(fields.map(input=>[input.name,input.value.trim()])),_subject:'Portfolio Contact Form',_template:'table',_captcha:'false'};
+}
+function showMode(next){
+ mode=next;
+ client.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.mode===mode));
+ $('#fields').hidden=mode!=='body';
+ $('#inspect').hidden=mode==='body';
+ $('#inspect').textContent=mode==='headers'
+  ? 'POST '+form.action+'\n\n'+Object.entries(requestHeaders).map(([k,v])=>k+': '+v).join('\n')
+  : JSON.stringify(payload(),null,2);
+}
+function openClient(){showMode('body');client.showModal();client.scrollTop=0}
+client.querySelector('.bottom button').onclick=()=>client.close();
+client.onclick=e=>{if(e.target===client)client.close()};
+client.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>showMode(button.dataset.mode));
+function respond(text,color){
+ result.textContent=text;
+ result.parentNode.style.setProperty('--light',color);
+ result.scrollIntoView({block:'nearest'});
+}
+form.oninput=e=>{
+ e.target.setCustomValidity('');
+ result.textContent='Draft ready. Send to submit.';
+ result.parentNode.style.removeProperty('--light');
+};
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if(send.disabled)return;
+ fields.forEach(field=>field.setCustomValidity(field.value.trim()?'':'Please fill in this field.'));
+ if(!form.checkValidity()){showMode('body');form.reportValidity();return}
+ const start=performance.now();
+ send.disabled=true;
+ fields.forEach(field=>field.readOnly=true);
+ respond('Sending…','#cf7314');
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),20000);
+ try{
+  const response=await fetch(form.action,{method:'POST',headers:requestHeaders,body:JSON.stringify(payload()),signal:controller.signal});
+  const data=await response.json().catch(()=>null);
+  const stats=response.status+' · '+Math.round(performance.now()-start)+' ms';
+  if(response.ok && String(data?.success)==='true'){
+   form.reset();showMode('body');
+   respond(stats+' · Message submitted. Thank you!','#008044');
+  }else{
+   respond(stats+' · Submission unconfirmed. Your draft is saved here. Try direct email below.','#b53812');
+  }
+ }catch{
+  respond('Could not confirm submission. Your draft is still here. Try direct email below.','#b53812');
+ }finally{
+  clearTimeout(timer);send.disabled=false;
+  fields.forEach(field=>field.readOnly=false);
+ }
+};
+</script></html>
+
+
+
+
