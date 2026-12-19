@@ -24,24 +24,29 @@ for (const walk of document.querySelectorAll('.walk')) {
   select(0);
 }
 const email = document.querySelector('a[href^="mailto:"]');
-const copy = document.createElement('button');
-copy.id='copy';
-copy.textContent='Copy email';
-copy.setAttribute('aria-live','polite');
-email.after(copy);
+const copy = document.getElementById('copy');
+const copyStatus = document.getElementById('copy-status');
+let copyTimer;
+copy.hidden = false;
 copy.onclick=async()=>{
   try{
     await navigator.clipboard.writeText(email.textContent);
-    copy.textContent='Copied!';
+    copy.classList.add('copied');
+    copyStatus.textContent='Copied!';
   } catch {
     const range=document.createRange();
     range.selectNodeContents(email.firstChild);
     const selection=window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    copy.textContent='Select and copy';
+    copy.classList.remove('copied');
+    copyStatus.textContent='Email selected. Copy it manually.';
   }
-  setTimeout(()=>copy.textContent='Copy email',2000);
+  clearTimeout(copyTimer);
+  copyTimer=setTimeout(()=>{
+    copy.classList.remove('copied');
+    copyStatus.textContent='';
+  },2400);
 };
 
 const slider = document.querySelector('.compare input');
@@ -196,13 +201,20 @@ contact.addEventListener('submit',async event=>{
 });
 
 const links=[...document.querySelectorAll('nav a')];
+const sections = links.map(link => document.querySelector(link.hash));
+let activeLink;
 function highlight(){
-  const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.38).pop();
-  const active=scrollY+innerHeight>=document.documentElement.scrollHeight-3?links.at(-1):current;
-  links.forEach(a=>{
-    if(a===active) a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  });
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+  const threshold = innerHeight * .38;
+  let i = sections.length - 1;
+  if (!atEnd) {
+    while (i >= 0 && sections[i].getBoundingClientRect().top >= threshold) i--;
+  }
+  const next = links[i];
+  if (next === activeLink) return;
+  activeLink?.removeAttribute('aria-current');
+  next?.setAttribute('aria-current','location');
+  activeLink = next;
 }
 addEventListener('scroll',highlight,{passive:true});
 addEventListener('resize',highlight);
@@ -219,7 +231,7 @@ document.querySelectorAll(`
   .about-copy > *, .notebook, .notebook .sketch,
   #projects > h2, .row > .icon, .row > .story, .row > .panel,
   #skills > h2, .tools dt, .tools .usage,
-  .invitation, #contact-form
+  .invitation, #contact-form, .signoff
 `).forEach(item=>observer.observe(item));
 
 document.querySelector('.tm').addEventListener('click', event => event.currentTarget.focus());
@@ -444,3 +456,21 @@ if (document.documentElement.classList.contains('opening')) {
   hero.addEventListener('focusin',finishOpening,{once:true});
   setTimeout(finishOpening,1700);
 }
+
+// Keep the original Drive link for modified clicks and browsers without dialogs.
+const resumeLink = document.querySelector('[aria-controls="resume"]');
+const resumeDialog = document.getElementById('resume');
+resumeDialog.querySelector('a').href = resumeLink.href;
+resumeLink.addEventListener('click', event => {
+  if (!resumeDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const frame = resumeDialog.querySelector('iframe');
+  if (!frame.hasAttribute('src')) frame.src = resumeLink.href.replace('/view', '/preview');
+  resumeDialog.showModal();
+});
+resumeDialog.addEventListener('click', event => {
+  if (event.target !== resumeDialog) return;
+  const bounds = resumeDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) resumeDialog.close();
+});
